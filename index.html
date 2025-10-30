@@ -1,0 +1,421 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Donut Dash</title>
+<style>
+
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    background-color: #d9c8f8;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #3c3c3c;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  section {
+    padding: 0 15px 40px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  nav {
+    background: #bb9dfb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav .logo {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.8rem;
+    color: #3c3c3c;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul li a {
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 25px;
+    transition: background-color 0.3s ease;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    background-color: #8f65ff;
+    color: white;
+  }
+  @media(max-width:600px) {
+    nav ul {
+      flex-direction: column;
+      background: #bb9dfb;
+      position: absolute;
+      right: 20px;
+      top: 60px;
+      border-radius: 10px;
+      width: 150px;
+      display: none;
+    }
+    nav ul.active {
+      display: flex;
+    }
+    nav .menu-toggle {
+      display: block;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #3c3c3c;
+    }
+  }
+  @media(min-width:601px) {
+    nav .menu-toggle {
+      display: none;
+    }
+  }
+  #home {
+    text-align: center;
+    padding: 40px 0 40px 0;
+  }
+  #home img {
+    max-width: 200px;
+    margin-bottom: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #8f65ff88;
+  }
+  #home h1 {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 3rem;
+    margin: 0 0 10px 0;
+    color: #3c3c3c;
+  }
+  #home p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #5a4d8e;
+  }
+  #pricelist {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  #pricelist h2 {
+    font-size: 2.2rem;
+    color: #867d9d;
+    text-shadow: 1px 1px 3px #8f65ffbb;
+    margin-bottom: 20px;
+  }
+  .price-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  .price-card {
+    background: linear-gradient(180deg, #ff8de1, #c69ff6);
+    padding: 20px 30px;
+    border-radius: 35px;
+    width: 180px;
+    box-shadow: 0 5px 15px #b081f2aa;
+    color: #3c3c3c;
+    font-weight: 700;
+  }
+  .price-card .labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+    font-size: 0.9rem;
+  }
+  .price-card .numbers {
+    display: flex;
+    justify-content: space-between;
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .price-card .desc {
+    margin: 15px 0 5px 0;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .price-card .note {
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: black;
+  }
+  #sauces {
+    margin: 50px 0 30px;
+    text-align: center;
+    color: #7d759c;
+    text-shadow: 1px 1px 1px #bbaaffbb;
+  }
+  #sauces h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+  .sauces-list {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  .sauce-item {
+    width: 150px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #a993df55;
+  }
+  .sauce-item img {
+    width: 100%;
+    display: block;
+    border-radius: 20px;
+  }
+  .sauce-label {
+    background: #d1bbf9;
+    padding: 8px 0;
+    font-weight: 700;
+    color: #a178d1;
+    text-transform: lowercase;
+  }
+  #toppings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    color: #9b7effcc;
+    margin-bottom: 50px;
+  }
+  #toppings > div {
+    flex: 1 1 300px;
+    min-width: 280px;
+  }
+  #toppings h3 {
+    border-bottom: 2px solid #baaaffaa;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #867d9d;
+  }
+  .toppings-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+  .topping-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #bba9ff77;
+    border-radius: 25px;
+    padding: 8px 15px;
+    box-shadow: 0 2px 8px #9e7dff99;
+    width: 100%;
+    max-width: 280px;
+  }
+  .topping-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 7px #8066ffbb;
+  }
+  .topping-item span {
+    font-weight: 600;
+    color: #7f59bd;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+  #toppings .premium h3::after {   
+    font-weight: 400;
+    font-size: 0.8rem;
+    color: #bb9dfb;
+  }
+  #about-contact {
+    background: #c4b8ff55;
+    border-radius: 25px;
+    padding: 40px 20px;
+    color: #5e4bb7;
+    text-align: center;
+    max-width: 700px;
+    margin: auto;
+  }
+  #about-contact h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #7a66e4;
+  }
+  #about-contact p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    max-width: 600px;
+    margin: 0 auto 25px auto;
+  }
+  #about-contact a {
+    display: inline-block;
+    background: #a678f5;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 12px #7c5cf4cc;
+    transition: background-color 0.3s ease;
+  }
+  #about-contact a:hover,
+  #about-contact a:focus {
+    background-color: #7c5cf4;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+</head>
+<body>
+<section>
+	
+  <nav>
+    <div class="logo">Donut Dash</div>
+    <button class="menu-toggle" aria-label="Menu">&#9776;</button>
+    <ul id="nav-links">
+      <li><a href="#home" tabindex="0">Home</a></li>
+      <li><a href="#pricelist" tabindex="0">Pricelist</a></li>
+      <li><a href="#sauces" tabindex="0">Sauces</a></li>
+      <li><a href="#toppings" tabindex="0">Toppings</a></li>
+      <li><a href="#about-contact" tabindex="0">About/Contact</a></li>
+    </ul>
+  </nav>
+  
+  <article id="home" aria-label="Home Section">  
+    <h1>Donut Dash</h1>
+    <p>Welcome to Donut Dash! Delight in our handcrafted mini donuts topped with your choice of sauces and toppings. Freshly made, irresistibly delicious, and always perfect for any occasion!</p>
+  </article>
+
+  <!-- Pricelist -->
+  <article id="pricelist" aria-label="Price List Section">
+    <h2>Pricelist:</h2>
+    <div class="price-cards" role="list">
+      <section class="price-card" role="listitem" aria-label="3 pieces mini donuts price">
+        <div class="labels"><span>Regular</span><span>Premium</span></div>
+        <div class="numbers"><span>25</span><span>30</span></div>
+        <div class="desc">3pcs Mini Donuts</div>
+        <div class="note">Choose your sauce and toppings</div>
+      </section>
+      <section class="price-card" role="listitem" aria-label="6 pieces mini donuts price">
+        <div class="labels"><span>Regular</span><span>Premium</span></div>
+        <div class="numbers"><span>55</span><span>60</span></div>
+        <div class="desc">6pcs Mini Donuts</div>
+        <div class="note">Choose your sauce and toppings</div>
+      </section>
+      <section class="price-card" role="listitem" aria-label="12 pieces mini donuts price">
+        <div class="labels"><span>Regular</span><span>Premium</span></div>
+        <div class="numbers"><span>100</span><span>105</span></div>
+        <div class="desc">12pcs Mini Donuts</div>
+        <div class="note">Choose your sauce and toppings</div>
+      </section>
+    </div>
+  </article>
+  
+  <article id="sauces" aria-label="Sauces Section">
+    <h2>Sauces:</h2>
+    <div class="sauces-list">
+      <figure class="sauce-item">
+        <img src="" alt="Chocolate sauce donut" />
+        <figcaption class="sauce-label">chocolate</figcaption>
+      </figure>
+      <figure class="sauce-item">
+        <img src="" alt="Strawberry sauce donut" />
+        <figcaption class="sauce-label">strawberry</figcaption>
+      </figure>
+      <figure class="sauce-item">
+        <img src="" alt="Caramel sauce donut" />
+        <figcaption class="sauce-label">caramel</figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <article id="toppings" aria-label="Toppings Section">
+    <div class="regular">
+      <h3>Regular Toppings:</h3>
+      <div class="toppings-list">
+        <div class="topping-item">
+          <img src="" alt="Rainbow sprinkles" />
+          <span>Rainbow Sprinkles</span>
+        </div>
+        <div class="topping-item">
+          <img src="" alt="Powdered sugar" />
+          <span>Powdered Sugar</span>
+        </div>
+        <div class="topping-item">
+          <img src="" alt="Mini marshmallows" />
+          <span>Mini Marshmallows</span>
+        </div>
+      </div>
+    </div>
+    <div class="premium">
+      <h3>Premium Toppings (Add 5):</h3>
+      <div class="toppings-list">
+        <div class="topping-item">
+          <img src="" alt="Crushed graham crackers" />
+          <span>Crushed Graham</span>
+        </div>
+        <div class="topping-item">
+          <img src="" alt="Chocolate chips" />
+          <span>Chocolate Chips</span>
+        </div>
+        <div class="topping-item">
+          <img src="" alt="Crushed Oreo" />
+          <span>Crushed Oreo</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article id="about-contact" aria-label="About and Contact Section">
+    <h2>About Us</h2>
+    <p>At Donut Dash, we are passionate about creating delicious mini donuts with a variety of sauces and toppings to satisfy every sweet tooth. Our commitment is to quality, freshness, and amazing taste.</p>
+    <h2>Contact Us</h2>
+    <p>Have questions or want to place an order? Reach out to us!</p>
+    <a href="https://www.facebook.com/share/1A1nMAPTbK/" aria-label="Email Donut Dash">Email Us</a>
+  </article>
+
+</section>
+
+<script>
+
+  const menuToggle = document.querySelector('.menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+</script>
+</body>
+</html>
